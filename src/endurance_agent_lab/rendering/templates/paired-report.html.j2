@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配对评测 · {{ r.data_source }}</title>
+<style>
+body{font:16px/1.65 system-ui,sans-serif;color:#172c36;background:#f8faf8;margin:0}
+main{max-width:74rem;margin:auto;padding:2rem clamp(1rem,4vw,4rem) 5rem}h1,h2{color:#183f46;line-height:1.3}h2{margin-top:2.4rem;border-bottom:1px solid #cbd7d2;padding-bottom:.4rem}
+a{color:#096a70}table{width:100%;border-collapse:collapse;margin:1rem 0;font-variant-numeric:tabular-nums}
+th,td{padding:.4rem .6rem;border-bottom:1px solid #d4dfd8;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#ebf1ec}details{margin:.6rem 0}summary{cursor:pointer;color:#22565a}pre,code{overflow-wrap:anywhere;white-space:pre-wrap;font-size:.9em}pre{background:#eef3ef;padding:1rem}.scroll{overflow-x:auto}.conclusion{font-size:1.1rem;max-width:65em}
+</style><main>
+<h1>耐力教练 Agent 配对评测</h1>
+<p>{{ r.data_source }} · {{ r.phase }} · {{ r.model_requested }}{% if r.preliminary %} · preliminary{% endif %}</p>
+<p class="conclusion">{{ r.conclusion }}</p>
+<ul>{% for s in r.status.values() %}<li>{{ s }}</li>{% endfor %}</ul>
+<h2>运行覆盖</h2>
+<div class="scroll"><table><thead><tr><th>条件</th><th>计划</th><th>已尝试</th><th>结构成功</th><th>已评分</th><th>完整案例</th><th>失败率</th><th>成功输出均分 / 20</th><th>自动错误代码命中</th></tr></thead><tbody>
+{% for arm,x in r.coverage.items() %}<tr><td>{{ arm }}</td><td>{{ x.planned }}</td><td>{{ x.attempted }}</td><td>{{ x.structured }}</td><td>{{ x.graded }}</td><td>{{ x.complete_cases }}</td><td>{{ '%.1f%%'|format(x.failure_rate_of_planned * 100) }}</td><td>{{ x.graded_output_mean|number }}</td><td>{{ x.automated_error_code_hits }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>完整配对 {{ r.overall.complete_pairs }}/{{ r.planned_pairs }}。全重复配对完整的案例 {{ r.overall.fully_paired_cases }}/{{ r.overall.planned_cases }}。缺失配对 {{ r.missing_pairs }}，其中单边缺失 {{ r.one_sided_pairs }}。</p>
+{% for a,x in r.coverage.items() %}<details><summary>{{ a }} 各状态、token、未知用量和延迟</summary><pre>{{ x.status_counts|pretty }}
+{{ x.usage|pretty }}</pre></details>{% endfor %}
+<h2>按案例等权的自动代码分</h2>
+<div class="scroll"><table><tr><th>分组</th><th>有配对案例 / 计划</th><th>完整配对</th><th>direct</th><th>skill_tools</th><th>配对分差</th></tr>
+{% for label,x in [('总体',r.overall)] + r.by_category.items()|list %}<tr><td>{{ label }}</td><td>{{ x.paired_cases }} / {{ x.planned_cases }}</td><td>{{ x.complete_pairs }}</td><td>{{ x.direct|number }}</td><td>{{ x.skill_tools|number }}</td><td>{{ x.delta|number }}</td></tr>{% endfor %}
+</table></div><p>分差仅在完整配对上计算。各臂均分使用该臂成功输出，缺失时两列均分之差可能与配对分差不同。</p>
+<h2>逐题结果与原始证据</h2>
+<div class="scroll"><table><tr><th>完整输入、回答和证据诊断</th><th>配对 / 计划</th><th>direct</th><th>skill_tools</th><th>分差</th><th>重复间分差范围</th></tr>
+{% for c in r.by_case %}<tr><td><a href="cases/{{ c.case_id }}.html">{{ c.case_id }}</a> · {{ c.category }}</td><td>{{ c.complete_pairs }} / {{ c.scheduled_pairs }}</td><td>{{ c.direct|number }}</td><td>{{ c.skill_tools|number }}</td><td>{{ c.delta|number }}</td><td>{% if c.delta_range %}{{ c.delta_range[0]|number }} 至 {{ c.delta_range[1]|number }}{% else %}—{% endif %}</td></tr>{% endfor %}
+</table></div><p><a href="paired-table.json">逐题逐重复配对表（JSON）</a></p>
+<h2>代表案例</h2><ul>{% for key,label in [('largest_increase','最大正差'),('largest_decrease','最大负差'),('closest_to_zero','最接近零'),('first_failure','首次失败（按题号与重复序号）')] %}<li>{{ label }} · {% set c = r.representative_cases[key] %}{% if c %}<a href="cases/{{ c }}.html">{{ c }}</a>{% else %}当前无样例{% endif %}</li>{% endfor %}</ul>
+<h2>证据引用与未知值</h2><p>每条引用可在逐题页面查看正文位置、可见性和来源。空值可支持资料缺失的判断，引用与判断的语义关系由教练填写。</p><pre>{{ r.diagnostic_counts|pretty }}</pre>
+<h2>专业审阅</h2><p>{{ r.status.professional_review }}。<a href="review/packet.html">打开教练盲审包</a> · <a href="review/response-template.json">下载填写模板</a></p>
+<details><summary>查看人工分、偏好、严重错误与分歧</summary><pre>{{ r.human_review|pretty }}</pre></details>
+<h2>方法与限制</h2>{% for m in r.methods+r.limitations %}<p>{{ m }}</p>{% endfor %}
+<h2>复现与版本</h2><p>协议 SHA-256 <code>{{ r.protocol_hash }}</code></p>
+<p>生成参数 <code>{{ r.generation|pretty }}</code>。每次调用超时 {{ r.timeout_seconds }} 秒，每单元最多 {{ r.max_attempts }} 次应用可见尝试。SDK 自动重试为 0。</p>
+<p>在实验目录离线重建</p><pre>{{ r.commands.offline }}</pre><p>新建一次独立运行并重新调用配置的提供方</p><pre>{{ r.commands.new_run }}</pre>
+<p><a href="protocol.json">解析后协议与请求快照</a> · <a href="identity.json">运行环境与依赖</a> · <a href="report.json">完整统计与实现身份</a> · <a href="SHA256SUMS">文件校验清单</a></p>
+</main></html>

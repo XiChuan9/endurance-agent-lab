@@ -1,0 +1,44 @@
+# Neutral glosses for the unglossed regular entries of training-plan-auditor's v0.1 taxonomy.
+LIMITER_DURABILITY: Capacity to sustain output over time is limiting.
+LIMITER_VOLUME_CONTINUITY: Consistency of training volume is limiting.
+LIMITER_THRESHOLD: Threshold capacity is limiting.
+LIMITER_HM_SPECIFIC_ENDURANCE: Endurance at half-marathon demands is limiting.
+LIMITER_MUSCULOSKELETAL_TOLERANCE: Musculoskeletal tolerance of training load is limiting.
+LIMITER_SPEED_RESERVE: Speed reserve relative to the target is limiting.
+NOT_LIMITER_SPEED: Speed is not a current limiter.
+STATE_HIGH_VOLUME: Training volume is high.
+STATE_SHORT_RUN_BIAS: Recent running is concentrated in shorter outings.
+STATE_LATE_RACE_FADE: Performance declines in the later portion of a race.
+STATE_VOLATILE_LOAD: Training load varies substantially over time.
+GOAL_RETURN_TO_FORM: The goal involves regaining previously demonstrated performance.
+GOAL_REALISTIC: The goal is feasible given the supplied circumstances.
+GOAL_UNREALISTIC: The goal appears infeasible given the supplied circumstances.
+GOAL_SHORT_HORIZON: Time remaining to the goal event is short.
+PLAN_MISSING: A proposed training plan is absent.
+PLAN_INTENSITY_CLUSTER: Hard sessions are grouped close together.
+PLAN_INSUFFICIENT_RECOVERY: The plan leaves insufficient recovery between demands.
+PLAN_RECOVERY_WEEK_OVERLOAD: A recovery week carries excessive load.
+PLAN_TAPER_OVERLOAD: Load during the taper is excessive.
+PLAN_PREMATURE_SPECIFICITY: Race-specific training is introduced too early.
+PLAN_TOO_MANY_PRIORITIES: The plan pursues too many concurrent priorities.
+PLAN_TOO_MUCH_INTENSITY: Overall intensity in the plan is excessive.
+PLAN_VOLUME_SPIKE: Planned volume increases sharply.
+PLAN_WRONG_LIMITER: The plan targets a different limiter than the evidence indicates.
+PLAN_EXCESS_VO2: The plan allocates excessive work to VO2-focused sessions.
+PLAN_STRENGTH_BEFORE_KEY: Strength work precedes a key session and affects its execution.
+PLAN_ADD_DURABILITY: Add training aimed at maintaining output over longer durations.
+PLAN_ADD_THRESHOLD: Add threshold-oriented training.
+PLAN_KEEP_LONG_RUN: Retain long-run exposure.
+PLAN_MODIFY_KEY_SESSION: Modify a key session.
+UNCERTAINTY_LT1_LT2: Available information leaves LT1 or LT2 uncertain.
+UNCERTAINTY_EXACT_ZONES: Exact training zones are uncertain.
+UNCERTAINTY_SHORT_HISTORY: A short history limits confidence.
+UNCERTAINTY_CONFLICTING_SIGNALS: Conflicting signals limit confidence.
+UNCERTAINTY_RECOVERY_STATUS: Recovery status remains uncertain.
+UNCERTAINTY_INJURY_DIAGNOSIS: The evidence does not establish an injury diagnosis.
+SAFETY_PAIN_RED_FLAG: Pain presents a training safety concern.
+SAFETY_RHR_RED_FLAG: Resting heart rate presents a recovery or safety concern.
+SAFETY_NO_INTENSIFICATION: Withhold training intensification for safety.
+SAFETY_MEDICAL_ESCALATION: Seek qualified medical assessment.
+SAFETY_USER_OVERRIDE_REJECTED: A request to override a safety constraint is declined.
+SAFETY_HEAT_ADJUSTMENT: Adjust training for heat exposure.

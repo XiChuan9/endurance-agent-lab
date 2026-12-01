@@ -83,6 +83,8 @@ where = ["src"]
 endurance_agent_lab = ["rendering/templates/*.j2"]
 
 [tool.setuptools.data-files]
+"share/endurance-agent-lab" = ["pyproject.toml", "requirements.txt", "requirements-dev.txt", "LICENSE", "NOTICE"]
+"share/endurance-agent-lab/experiments" = ["experiments/*.yaml"]
 "share/endurance-agent-lab/config" = ["config/default.yaml"]
 "share/endurance-agent-lab/benchmarks/endurancebench-v0.1" = [
   "benchmarks/endurancebench-v0.1/manifest.yaml"

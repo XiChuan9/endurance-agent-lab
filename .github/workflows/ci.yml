@@ -70,4 +70,16 @@ jobs:
             cd /tmp
             /tmp/eal-wheel-smoke/bin/eal doctor
             /tmp/eal-wheel-smoke/bin/eal validate
+            /tmp/eal-wheel-smoke/bin/eal experiment validate
+            /tmp/eal-wheel-smoke/bin/eal experiment run --config experiments/paired-audit-fixture-v1.yaml --runs-dir smoke-runs
+            for run in smoke-runs/paired-*; do
+              /tmp/eal-wheel-smoke/bin/eal experiment review-import "$run" --file "$run/review-fixture-example.json"
+              /tmp/eal-wheel-smoke/bin/eal experiment export "$run" --output paired-smoke.zip
+            done
+            mkdir replay-smoke
+            cd replay-smoke
+            unzip -q ../paired-smoke.zip
+            sha256sum --check --quiet SHA256SUMS
+            PYTHONPATH=runtime /tmp/eal-wheel-smoke/bin/python -m endurance_agent_lab experiment report .
+            sha256sum --check --quiet SHA256SUMS
           )

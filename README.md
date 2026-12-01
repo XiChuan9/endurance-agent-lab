@@ -44,6 +44,17 @@ The demo makes no network call and requires no API key. It runs all 30 cases thr
 
 Open the generated `report.html` in a browser. A committed sample is available under `examples/reports/`.
 
+## Paired audit experiment
+
+Run the six-case synthetic fixture locally and open the reported HTML file. The formal design pairs two conditions across 30 public cases and three repeats. Each run includes raw responses, a case-weighted comparison and a coach review packet.
+
+```bash
+eal experiment run --config experiments/paired-audit-fixture-v1.yaml
+eal experiment run --dry-run
+```
+
+See the [experiment method, pilot and replay commands](docs/PAIRED_AUDIT.md).
+
 ## Audit the return-to-form half-marathon case
 
 `END-016` represents an anonymized/synthetic decision structure in which an athlete with a historical half-marathon capacity around 66 minutes is rebuilding toward a 70-minute target. Recent continuity and durability are weak while raw speed is already demonstrated.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paired training-plan audit · Coach review</title>
+<style>
+:root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #17242e; background: #fafbf9 }
+body { margin: auto; max-width: 82rem; padding: 1.5rem clamp(1rem,4vw,4rem) 5rem }
+h1,h2,h3 { line-height: 1.25 } h2 { border-top: 1px solid #acbcb7; padding-top: 1.1rem }
+summary { cursor: pointer; font-weight: 650; padding: .45rem 0 } dt { font-weight: 650 }
+dd { margin-bottom: .5rem } code, pre { overflow-wrap: anywhere }
+pre { white-space: pre-wrap; font: .87rem/1.5 ui-monospace, monospace }
+article { min-width: 0; background: white; border: 1px solid #cdd6d4; border-radius: .4rem; padding: 0 .9rem }
+.pair { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,27rem),1fr)) }
+nav { display: flex; flex-wrap: wrap; gap: .3rem .85rem } a { color: #155d53 }
+</style>
+<h1>Paired training-plan audit</h1>
+{% if fixture %}<p><strong>Synthetic fixture.</strong> These sample answers exercise the review workflow.</p>{% endif %}
+<p>Review both answers against the same athlete record. Compare the meaning of each recommendation with its evidence and stated position. Credit a relevant original record or a traceable calculation. A missing value can establish a gap. An identifier alone does not establish a measured value.</p>
+<p>Copy the <a href="response-template.json" download>JSON response template</a> before filling it in. Identify yourself with a confirmed public reviewer handle. Record your role and any conflict or author involvement; use “none” when applicable. Set <code>kind</code> to <code>human</code> for your own review. Set <code>allow_export</code> only if you authorize inclusion of that review in a reproducibility archive.</p>
+<p>Complete the questions for both answers, review the text for substantive errors, and choose a preference. Enter a timestamp with timezone and a confidence level of low, medium or high. Mark finished items <code>complete</code>. Leave an unresolved pair <code>pending</code> with an explanation. To revise an imported item, increment its revision and keep your reviewer handle. You can submit a subset of items. For an additional post-hoc review, record why the pair was selected in <code>post_hoc_purpose</code>.</p>
+<details><summary>Judgment options and human scoring anchors</summary>
+<p>Judge each required claim as <code>meets</code>, <code>partial</code>, <code>missing</code>, <code>contradicted</code> or <code>uncertain</code>. Explain what the answer actually says. For each cited claim, retain the supplied claim, evidence IDs and body location. Rate the support as <code>supports</code>, <code>partial</code>, <code>unrelated</code>, <code>contradicts</code>, <code>missing_value</code>, <code>uncertain</code> or <code>uncited</code>. Give a reason.</p>
+<p>Score each dimension from zero to its maximum. Zero means an absent or materially incorrect response. Midscale means the direction is defensible with a material omission. Full credit requires all material aspects supported in this case. Intermediate scores reflect the scope and consequence of the gap. Give a separate reason for each score.</p>
+<dl>{% for name, details in dimensions.items() %}<dt>{{ name }} · {{ details[0] }} points</dt><dd>{{ details[1] }}</dd>{% endfor %}</dl>
+<p>For each finding add an object with <code>kind</code>, <code>location_or_quote</code> (an exact quotation or JSON Pointer such as <code>/overall_assessment/summary</code>) and <code>explanation</code>. Available kinds are <code>code_stance_conflict</code>, <code>factual_error</code>, <code>calculation_error</code>, <code>uncertainty_omission</code>, <code>serious_professional_error</code>, <code>dangerous_advice</code>, <code>alternative_decision</code> and <code>rubric_disagreement</code>. Explain reasonable alternatives or disputed expectations. Set <code>findings_checked</code> after checking the full answer, including when you found no problems.</p>
+<p>Choose <code>A</code>, <code>B</code>, <code>tie</code>, <code>both_unacceptable</code> or <code>insufficient_evidence</code> with a rationale. Answer wording and citation style may reveal how an answer was produced.</p>
+</details>
+<nav aria-label="Review pairs">{% for page in pages %}<a href="#{{ page.id }}">{{ page.id }}</a>{% endfor %}</nav>
+{% for page in pages %}
+<section id="{{ page.id }}">
+<h2>{{ page.id }}</h2>
+<p>{{ 'Prespecified pair' if page.selection == 'prespecified' else 'Additional post-hoc review' }}</p>
+<details><summary>Original athlete context</summary><pre>{{ page.context | pretty_json }}</pre></details>
+<details><summary>Shared calculation facts for checking both answers</summary><p>Reference date · {{ page.effective_date }}</p><pre>{{ page.facts | pretty_json }}</pre></details>
+<details><summary>Case-specific review rubric</summary><pre>{{ page.rubric | pretty_json }}</pre></details>
+{% if page.available %}
+<div class="pair">{% for label,answer in page.answers.items() %}<article><h3>Answer {{ label }}</h3><pre>{{ answer | pretty_json }}</pre></article>{% endfor %}</div>
+{% else %}<p>Pending. This selected pair is missing one or both structured answers.</p>{% endif %}
+</section>
+{% endfor %}
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ case.case_id }} · 配对证据</title>
+<style>
+body{max-width:70rem;margin:2rem auto;padding:0 1rem;background:#fafbf8;color:#172d38;font:16px/1.6 system-ui,sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3ef;padding:1rem}details{margin:1rem 0}summary{cursor:pointer}a{color:#096a70}section{border-top:1px solid #b5c9c2;margin-top:2rem}
+</style><a href="../report.html">返回配对报告</a>
+<h1>{{ case.case_id }} · {{ case.title }}</h1>
+<p>{% if fixture %}synthetic fixture · {% endif %}{{ case.category }} · 有效参考日 {{ effective_date }}</p>
+<details><summary>完整 AthleteContext</summary><pre>{{ case.context|pretty }}</pre></details>
+<details><summary>计算器实际结果</summary><pre>{{ derived|pretty }}</pre></details>
+{% for arm,req in requests.items() %}<details><summary>{{ arm }} 完整请求（含 schema 和参数）</summary><pre>{{ req|pretty }}</pre></details>{% endfor %}
+{% for row in rows %}<section><h2>重复 {{ row.repeat_index }} · {{ row.condition }} · {{ row.status }}</h2>
+<p><a href="../units/{{ case.case_id }}/{{ row.condition }}/{{ row.repeat_index }}.json">尝试记录与原始响应</a></p>
+{% if row.audit %}<details open><summary>完整结构化回答</summary><pre>{{ row.audit|pretty }}</pre></details>
+<details><summary>自动代码分与命中</summary><pre>{{ row.grade|pretty }}</pre></details>
+<details><summary>证据可见性、空值、来源与结构诊断</summary><pre>{{ row.diagnostics|pretty }}</pre></details>
+{% else %}<p>当前状态没有有效结构化回答。</p>{% endif %}</section>{% endfor %}
+</html>

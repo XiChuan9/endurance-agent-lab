@@ -69,3 +69,7 @@ eal eval --provider replay --replay-dir examples/replay \
 公开部分提供方法论可信度和生态贡献；真实运动员数据、生产级数据连接、教练工作台、批量交付、私有偏好数据和运营系统可以保持私有。两者并不冲突。
 
 完整中文操作方法见：[MVP 实际使用手册](docs/MVP_OPERATING_GUIDE.zh-CN.md)。
+
+## 配对评测
+
+运行 `eal experiment run --config experiments/paired-audit-fixture-v1.yaml` 可生成无需密钥的示例报告和教练盲审包。正式设计的 180 个单元及请求上限可用 `eal experiment run --dry-run` 查看。详见[实验方法与复现命令](docs/PAIRED_AUDIT.md)。

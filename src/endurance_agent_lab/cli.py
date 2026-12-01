@@ -24,6 +24,7 @@ from .evals import (
     run_benchmark,
     write_run_reports,
 )
+from .experiment.cli import app as experiment_app
 from .io import atomic_write_text, dump_data, load_model
 from .longitudinal import add_snapshot, attach_audit, initialize_track, latest_snapshot
 from .models.audit import AuditOutput
@@ -42,6 +43,7 @@ app = typer.Typer(
 )
 schema_app = typer.Typer(help="Export and inspect public JSON schemas.")
 track_app = typer.Typer(help="Manage private longitudinal athlete tracks.")
+app.add_typer(experiment_app, name="experiment")
 app.add_typer(schema_app, name="schema")
 app.add_typer(track_app, name="track")
 console = Console()

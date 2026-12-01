@@ -1,0 +1,10 @@
+version: paired-audit-v1
+provider: openai
+model: gpt-5.4-mini-2026-03-17
+max_output_tokens: 8192
+reasoning_effort: low
+fallback_date: '2026-08-18'
+seed: 84321
+repeats: 3
+timeout_seconds: 180
+max_attempts: 2
