@@ -80,6 +80,8 @@ jobs:
             cd replay-smoke
             unzip -q ../paired-smoke.zip
             sha256sum --check --quiet SHA256SUMS
+            cp SHA256SUMS ../original-paired-checksums
             PYTHONPATH=runtime /tmp/eal-wheel-smoke/bin/python -m endurance_agent_lab experiment report .
+            cmp SHA256SUMS ../original-paired-checksums
             sha256sum --check --quiet SHA256SUMS
           )

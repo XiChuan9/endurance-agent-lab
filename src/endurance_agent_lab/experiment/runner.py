@@ -269,9 +269,14 @@ def _parse(raw: Raw, case_id: str) -> tuple[str, AuditOutput | None, str | None]
             fragments.append(part["text"])
     try:
         audit = AuditOutput.model_validate_json("".join(fragments))
-    except ValidationError as exc:
-        issue = exc.errors(include_input=False, include_url=False)[0]
-        return "schema_invalid", None, f"{issue['loc']}: {issue['msg']}"
+    except ValidationError:
+        # Pydantic releases can report different first errors for identical bytes.
+        # Keep the replay field stable. The full generated text is in the raw receipt.
+        return (
+            "schema_invalid",
+            None,
+            "Model output failed AuditOutput validation. Inspect the saved response text.",
+        )
     pace = audit.goal_analysis.target_pace_seconds_per_km
     if pace is not None and not math.isfinite(pace):
         return "schema_invalid", None, "goal_analysis.target_pace_seconds_per_km must be finite."

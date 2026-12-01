@@ -342,3 +342,22 @@ def test_malformed_raw_http_body_survives_transport(monkeypatch):
     received, _ = send({"model": "test", "input": "test"})
     assert received == body.decode()
     assert runner._parse(received, "END-001")[0] == "schema_invalid"
+
+
+def test_schema_invalid_receipt_is_independent_of_validator_error_order(monkeypatch):
+    from pydantic import ValidationError
+
+    raw, _ = transport.fixture_response("END-016", "skill_tools", 2, 1)
+    saved = runner._parse(raw, "END-016")
+    assert saved[0] == "schema_invalid"
+    findings = [
+        {"type": "extra_forbidden", "loc": ("fixture",), "input": "invalid"},
+        {"type": "missing", "loc": ("data_quality",), "input": {}},
+    ]
+    for errors in (findings, list(reversed(findings))):
+
+        def changed_validator(text, detected=errors):
+            raise ValidationError.from_exception_data("AuditOutput", detected)
+
+        monkeypatch.setattr(runner.AuditOutput, "model_validate_json", changed_validator)
+        assert runner._parse(raw, "END-016") == saved
